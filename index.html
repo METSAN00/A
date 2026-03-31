@@ -1,116 +1,200 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>a.ares | Perfil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mobil Video Büyütücü</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            background-color: #000;
-            color: #fff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
+        body { background-color: #f8fafc; color: #1e293b; font-family: sans-serif; touch-action: none; }
+        #container { touch-action: none; position: relative; width: 100%; max-width: 500px; margin: auto; }
+        canvas { 
+            width: 100% !important; 
+            height: auto !important; 
+            border-radius: 16px; 
+            background: #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
-        .verified-badge {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
-            background-color: #0095f6;
-            border-radius: 50%;
-            position: relative;
-            margin-left: 5px;
-            vertical-align: middle;
-        }
-        .verified-badge::after {
-            content: '✓';
-            color: white;
-            font-size: 12px;
+        video { display: none; }
+        #brush {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            border: 3px solid #3b82f6;
+            border-radius: 50%;
+            pointer-events: none;
+            display: none;
+            transform: translate(-50%, -120%); /* Parmağın biraz üzerinde görünmesi için */
+            z-index: 50;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
         }
-        .profile-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .error-banner {
-            background-color: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            margin-top: 30px;
-        }
+        input[type="range"] { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 5px; background: #e2e8f0; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: #3b82f6; border-radius: 50%; cursor: pointer; }
     </style>
 </head>
-<body>
+<body class="flex flex-col items-center p-4 pb-10">
 
-    <!-- Üst Bar -->
-    <header class="flex items-center justify-between p-4 border-b border-zinc-800 sticky top-0 bg-black z-10">
-        <svg aria-label="Volver" color="#ffffff" fill="#ffffff" height="24" role="img" viewBox="0 0 24 24" width="24"><path d="M21 17.502a.997.997 0 0 1-.707-.293L12 8.913l-8.293 8.296a1 1 0 1 1-1.414-1.414l9-9.004a1.03 1.03 0 0 1 1.414 0l9 9.004a1 1 0 0 1-.707 1.707Z"></path></svg>
-        <div class="font-bold flex items-center text-lg">
-            a.ares
-            <span class="verified-badge"></span>
-        </div>
-        <svg aria-label="Opciones" color="#ffffff" fill="#ffffff" height="24" role="img" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle></svg>
-    </header>
+    <div class="w-full max-w-md text-center my-4">
+        <h1 class="text-xl font-black text-slate-800 tracking-tight">VİDEO ZOOM PRO</h1>
+        <p class="text-slate-500 text-xs">Parmağını videoda gezdir ve kaydet.</p>
+    </div>
 
-    <div class="profile-container">
-        <!-- Profil Bilgileri -->
-        <div class="flex items-center mb-6">
-            <div class="w-20 h-20 rounded-full bg-zinc-800 flex items-center justify-center border border-zinc-700">
-                <svg color="#8e8e8e" fill="#8e8e8e" height="40" role="img" viewBox="0 0 24 24" width="40"><path d="M12.001 1.75a10.25 10.25 0 1 0 10.25 10.25 10.251 10.251 0 0 0-10.25-10.25Zm0 18.5a8.25 8.25 0 1 1 8.25-8.25 8.251 8.251 0 0 1-8.25 8.25Zm0-15.5a3.75 3.75 0 1 0 3.75 3.75 3.75 3.75 0 0 0-3.75-3.75Zm0 5.5a1.75 1.75 0 1 1 1.75-1.75 1.75 1.75 0 0 1-1.75 1.75Zm6.398 7.152a.75.75 0 0 1-.064 1.058A8.214 8.214 0 0 1 12.001 20a8.214 8.214 0 0 1-6.333-2.99.75.75 0 1 1 1.15-.964 6.715 6.715 0 0 0 10.434 0 .75.75 0 0 1 1.15.964Z"></path></svg>
-            </div>
-            <div class="ml-8 flex flex-1 justify-around text-center">
-                <div>
-                    <div class="font-bold">50</div>
-                    <div class="text-sm text-zinc-400">Publicaciones</div>
-                </div>
-                <div>
-                    <div class="font-bold">2.4M</div>
-                    <div class="text-sm text-zinc-400">Seguidores</div>
-                </div>
-                <div>
-                    <div class="font-bold">20</div>
-                    <div class="text-sm text-zinc-400">Seguidos</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- İsim ve Bio -->
-        <div class="mb-4">
-            <div class="font-bold text-sm">Ares (Verificado)</div>
-            <div class="text-zinc-400 text-sm italic mt-1">Esta es una cuenta oficial de celebridad verificada.</div>
-        </div>
-
-        <!-- Buton ve Kilit Alanı -->
-        <div class="mb-8">
-            <button class="w-full bg-white text-black font-bold py-2 rounded-lg text-sm mb-4">Seguir</button>
-            
-            <div class="flex flex-col items-center justify-center py-4 border-y border-zinc-900">
-                <svg aria-label="Cuenta privada" color="#ffffff" fill="#ffffff" height="18" role="img" viewBox="0 0 96 96" width="18" class="mb-1"><path d="M48 63.996c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8Zm16-28.012V24c0-8.836-7.164-16-16-16s-16 7.164-16 16v11.984C24.004 35.984 18 41.988 18 49.332v22.672c0 7.344 6.004 13.348 13.348 13.348h33.304c7.344 0 13.348-6.004 13.348-13.348V49.332c0-7.344-6.004-13.348-13.348-13.348ZM32 24c0-8.836 7.164-16 16-16s16 7.164 16 16v11.984H32V24Z"></path></svg>
-                <span class="text-xs font-semibold text-white tracking-wide uppercase">Cuenta privada</span>
-            </div>
-        </div>
-
-        <!-- Kısıtlama Uyarısı -->
-        <div class="error-banner">
-            <div class="text-red-500 font-bold mb-2">ERİŞİM KISITLAMASI</div>
-            <p class="text-zinc-300 text-sm leading-relaxed px-4">
-                Güvenlik protokolleri gereği, bu profilin içeriği Türk IP adreslerine ve Türkiye üzerinden erişim sağlayan cihazlara kapatılmıştır.
-            </p>
-            <p class="text-zinc-500 text-[10px] mt-4 uppercase tracking-widest">Hata Kodu: ERR_REGION_RESTRICTED_TR</p>
-        </div>
-
-        <!-- Alt Bilgi Mesajı -->
-        <div class="mt-8 text-center px-10">
-            <p class="text-zinc-500 text-xs">Sigue a esta cuenta para ver sus fotos y videos.</p>
+    <div id="container">
+        <canvas id="canvas"></canvas>
+        <div id="brush"></div>
+        
+        <div id="dropZone" class="aspect-video flex flex-col items-center justify-center bg-white border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer">
+            <span class="text-slate-400 text-sm font-bold">VİDEO SEÇ</span>
+            <input type="file" id="videoInput" accept="video/*" class="absolute inset-0 opacity-0">
         </div>
     </div>
 
+    <div class="w-full max-w-md bg-white mt-6 p-5 rounded-3xl shadow-xl border border-slate-100">
+        <div class="space-y-5">
+            <div>
+                <div class="flex justify-between mb-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase">Zoom Genişliği</label>
+                    <span id="sizeVal" class="text-[10px] font-bold text-blue-600">100px</span>
+                </div>
+                <input type="range" id="sizeInput" min="30" max="150" value="80" class="w-full">
+            </div>
+            
+            <div>
+                <div class="flex justify-between mb-2">
+                    <label class="text-[10px] font-bold text-slate-400 uppercase">Zoom Gücü</label>
+                    <span id="powerVal" class="text-[10px] font-bold text-blue-600">1.5x</span>
+                </div>
+                <input type="range" id="powerInput" min="1.1" max="2.5" step="0.1" value="1.5" class="w-full">
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button id="recordBtn" class="flex-[2] py-4 bg-blue-600 text-white rounded-2xl font-black text-sm shadow-lg shadow-blue-200 active:scale-95 transition">KAYDI BAŞLAT</button>
+                <button id="resetBtn" class="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-bold text-sm active:scale-95 transition">SIFIRLA</button>
+            </div>
+        </div>
+    </div>
+
+    <video id="video" loop muted playsinline></video>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const brush = document.getElementById('brush');
+        const container = document.getElementById('container');
+        const sizeInput = document.getElementById('sizeInput');
+        const powerInput = document.getElementById('powerInput');
+        
+        let target = null;
+        let isRecording = false;
+        let recorder;
+        let chunks = [];
+
+        // Dosya Seçme
+        document.getElementById('videoInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            video.src = URL.createObjectURL(file);
+            document.getElementById('dropZone').style.display = 'none';
+            brush.style.display = 'block';
+            video.play();
+        };
+
+        video.onloadedmetadata = () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            updateUI();
+            draw();
+        };
+
+        function updateUI() {
+            brush.style.width = (sizeInput.value * 2) + 'px';
+            brush.style.height = (sizeInput.value * 2) + 'px';
+            document.getElementById('sizeVal').innerText = sizeInput.value + 'px';
+            document.getElementById('powerVal').innerText = powerInput.value + 'x';
+        }
+
+        sizeInput.oninput = updateUI;
+        powerInput.oninput = updateUI;
+
+        // Mobil ve Masaüstü Hareket Takibi
+        const handleAction = (e) => {
+            const r = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const x = clientX - r.left;
+            const y = clientY - r.top;
+            
+            // Fırça görselini hareket ettir
+            brush.style.left = x + 'px';
+            brush.style.top = y + 'px';
+            
+            // Canvas koordinatlarına çevir
+            target = { 
+                x: x * (canvas.width / r.width), 
+                y: y * (canvas.height / r.height) 
+            };
+            
+            if(e.touches) e.preventDefault(); // Sayfa kaymasını engelle
+        };
+
+        container.addEventListener('mousemove', handleAction);
+        container.addEventListener('touchmove', handleAction, {passive: false});
+        container.addEventListener('touchstart', handleAction, {passive: false});
+
+        document.getElementById('resetBtn').onclick = () => target = null;
+
+        function draw() {
+            if (!video.paused && !video.ended) {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                if (target) {
+                    const r = parseInt(sizeInput.value) * (canvas.width / container.offsetWidth);
+                    const z = parseFloat(powerInput.value);
+                    
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(target.x, target.y, r, 0, Math.PI * 2);
+                    ctx.clip();
+                    
+                    // Zoom efekti
+                    ctx.drawImage(
+                        canvas, 
+                        target.x - r/z, target.y - r/z, (r*2)/z, (r*2)/z, 
+                        target.x - r, target.y - r, r*2, r*2
+                    );
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+
+        // Kayıt Fonksiyonu
+        document.getElementById('recordBtn').onclick = () => {
+            if (!isRecording) {
+                chunks = [];
+                const stream = canvas.captureStream(30);
+                recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
+                
+                recorder.ondataavailable = e => chunks.push(e.data);
+                recorder.onstop = () => {
+                    const blob = new Blob(chunks, { type: 'video/webm' });
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `zoom_video_${Date.now()}.webm`;
+                    a.click();
+                };
+                
+                recorder.start();
+                isRecording = true;
+                document.getElementById('recordBtn').innerText = "KAYDI DURDUR";
+                document.getElementById('recordBtn').classList.replace('bg-blue-600', 'bg-red-600');
+            } else {
+                recorder.stop();
+                isRecording = false;
+                document.getElementById('recordBtn').innerText = "KAYDI BAŞLAT";
+                document.getElementById('recordBtn').classList.replace('bg-red-600', 'bg-blue-600');
+            }
+        };
+    </script>
 </body>
 </html>
